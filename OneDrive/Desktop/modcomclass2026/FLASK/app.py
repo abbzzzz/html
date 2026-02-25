@@ -1,29 +1,33 @@
 # import flask framework
-import flask import *
+from flask import Flask, jsonify, request
+from flask_mysqldb import MySQL
 
 
 # below we create a web server based application
 app = Flask(__name__)
 
 # bleow we create the home route
+#Routing : this is mapping/ connecting different resources to different functions.We do this by the help of a decorator
+
 
 @app.route("/api/home")
 def home():
-    return jsonify({"message" : "Home Route Accessed"})
+    return "Home Route Accessed"
+
+import mysql.connector
+
+mydb = mysql.connector.connect(
+    host="localhost",
+    user="username",
+    password="password",
+    database="sokogardenonline"
+)
+
+mycursor = mydb.cursor()
 
 
-# below is the products route
-@app.route("/api/products")
-def products():
-    return jsonify({"message" : "Welcome to the products route"})
+
+#below we run tha application
+app.run(debug=True)
 
 
-# Below is the route for addition
-@app.route("/api/calc", methods=["POST"])
-def calculator():
-    if request.method == "POST":
-        number1 = request.form["number1"]
-        number2 = request.form["number2"]
-        sum = int(number1) + int(number2)
-
-        return jsonify({"The answer is ": sum})
